@@ -3,7 +3,7 @@ name: mariadb
 services:
   db:
     restart: unless-stopped
-    image: mariadb:12@sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3
+    image: mariadb:13@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c
     environment:
       MARIADB_ROOT_PASSWORD: $MARIADB_ROOT_PASSWORD
       MARIADB_AUTO_UPGRADE: 1
