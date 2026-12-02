@@ -97,7 +97,6 @@ url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080950"
 provenance = "github-attestations"
 
 [[tools."pypi:ansible-dev-tools"]]
-version = "26.11.0"
+version = "26.11.1"
 backend = "pypi:ansible-dev-tools"
-specifiers = ["26.11.0"]
-uv = { path = ".mise/locks/mise.dev/pypi-ansible-dev-tools/26.11.0", digest = "sha256:c56b813ac15e93d1a2b3d0eceb497355a764da20c0719617d0fa15ac170bf49e" }
+specifiers = ["26.11.1"]
