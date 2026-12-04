@@ -3,9 +3,9 @@
 lockfile_version = 4
 
 [[tools.ansible]]
-version = "14.7.0"
+version = "15.1.0"
 backend = "pypi:ansible"
-specifiers = ["14.7.0"]
+specifiers = ["15.1.0"]
 
 [tools.ansible.options]
 expose = '["ansible-core"]'
