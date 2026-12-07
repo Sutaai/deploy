@@ -1,6 +1,6 @@
 [tools]
 age = "1.4.0"
-prek = "0.6.0"
+prek = "0.6.1"
 "pypi:ansible-dev-tools" = "26.11.1"
 
 [tasks.push-stacks]
