@@ -3,7 +3,7 @@ ansible = "14.7.0"
 uv = "0.13.13"
 
 [tools."cargo:https://codeberg.org/Sutaai/Ragers"]
-version = "branch:push/0.3.0.dev2"
+version = "branch:main"
 bin = "ragers"
 crate = "ragers"
 

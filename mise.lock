@@ -12,9 +12,9 @@ uv = { path = ".mise/locks/ansible/14.7.0~0672620e", digest = "sha256:3fc5612b4f
 expose = '["ansible-core"]'
 
 [[tools."cargo:https://codeberg.org/Sutaai/Ragers"]]
-version = "branch:push/0.3.0.dev2"
+version = "branch:main"
 backend = "cargo:https://codeberg.org/Sutaai/Ragers"
-specifiers = ["branch:push/0.3.0.dev2"]
+specifiers = ["branch:main"]
 
 [tools."cargo:https://codeberg.org/Sutaai/Ragers".options]
 bin = "ragers"
