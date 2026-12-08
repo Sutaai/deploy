@@ -33,7 +33,7 @@ jobs:
 
       - name: Create identity file
         run: |
-          echo "${{ secrets.AGE_IDENTITY_NOT_PQ }}" >> .identity
+          echo "${{ secrets.AGE_IDENTITY }}" >> .identity
           chmod 600 .identity
 
       - name: Decrypt files

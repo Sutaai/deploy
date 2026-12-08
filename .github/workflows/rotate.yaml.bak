@@ -1,4 +1,6 @@
 # name: Rotate files encryption
+# Note: I've deleted the repo secrets that this workflow uses, because they're confusing and I want
+# better names. However since I don't use it, I'm lazy to just change. Deleted for now.
 
 # on:
 #   schedule:

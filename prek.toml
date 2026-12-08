@@ -17,7 +17,7 @@ hooks = [
   ] },
   { id = "check-toml" },
   { id = "check-yaml" },
-  { id = "mixed-line-ending" },
+  { id = "mixed-line-ending", exclude = "\\.age" },
   { id = "detect-private-key", exclude = "tests/README.md$" },
   { id = "check-merge-conflict" },
 ]
@@ -30,5 +30,5 @@ hooks = [{ id = "conventional-pre-commit", stages = ["commit-msg"] }]
 
 [[repos]]
 repo = "https://codeberg.org/Sutaai/Ragers"
-rev = "653c2dc7410912efd26231db0f2ee863f5d31e62"
-hooks = [{ id = "check-decrypted-files-ragers" }]
+rev = "fe133009d5ad85742617304f2bbf8528e96a86b6"
+hooks = [{ id = "ragers-check-decrypted-files" }]

@@ -1,4 +1,5 @@
 apps:
   - eleutheria
   - music
+  - paperless-ngx
   - webserver

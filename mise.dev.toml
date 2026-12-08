@@ -2,6 +2,7 @@
 age = "1.4.0"
 prek = "0.6.1"
 "pypi:ansible-dev-tools" = "26.11.1"
+"pypi:ansible-lint" = "26.11.1"
 
 [tasks.push-stacks]
 run = "ansible-playbook -i inventory.yaml playbooks/push-stacks.yaml"
