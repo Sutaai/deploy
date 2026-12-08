@@ -9,7 +9,7 @@ services:
       - /mnt/boxy/services/paperless/media:/usr/src/paperless/media
       - /mnt/boxy/services/paperless/consume:/usr/src/paperless/consume
     env_file: .env
-    env:
+    environment:
       PAPERLESS_TIME_ZONE: Europe/Paris
       PAPERLESS_URL:
 
