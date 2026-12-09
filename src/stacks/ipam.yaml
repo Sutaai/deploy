@@ -1,0 +1,31 @@
+# This file is simply internal notes to keep track of reserved IPs for Docker internal networks.
+
+# A simple reminder.
+20-bit-block:
+  start: 172.16.0.0
+  end: 172.31.255.255
+
+# Begin attributed IPs
+# from-machine indicate that I manually looked up the value of the network directly on the host.
+# It's not defined in the compose files.
+ipam:
+  172.16.0.0/24: paperless-ngx
+
+  172.25.0.0/16:
+    name: access-mariadb
+    from-machine: true
+
+  192.168.32.0/20:
+    name: access-psql
+    from-machine: true
+# End attributed IPs
+
+ports:
+  80: webserver (host)
+  443: webserver (host)
+  3306: mariadb
+  6546: eleutheria
+  6547: eleutheria-staging
+  8010: paperless-ngx
+  11446: navidrome
+# File incomplete
