@@ -61,7 +61,7 @@ services:
       PAPERLESS_CONSUMER_DELETE_DUPLICATES: true  # Old behavior of rejecting duplicates - I wanna mess with that
 
   redis:
-    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    image: redis:8.12-alpine@sha256:2bde1a2433be5f310d1be735ac9024348caee9e03de84e20f17bc324d8c04177
     restart: unless-stopped
 
     healthcheck:
