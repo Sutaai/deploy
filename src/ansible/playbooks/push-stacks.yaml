@@ -20,10 +20,10 @@
             that: result.files | length == 0
             fail_msg: >
               {{ result.files | length }} .age file(s) on controller:
-              {% for f in result.files %}- {{ f.path }}{% endfor %}
+              {% for f in result.files %}- {{ f.path }}{% endfor %}`1
 
     - name: Clear dangling/unused images
-      ansible.builtin.docker_prune:
+      community.docker.docker_prune:
         images: true
         images_filters:
           dangling: false

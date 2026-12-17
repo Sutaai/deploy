@@ -6,15 +6,15 @@ lockfile_version = 5
 version = "14.7.0"
 backend = "pypi:ansible"
 specifiers = ["14.7.0"]
-uv = { path = ".mise/locks/ansible/14.7.0~0672620e", digest = "sha256:3fc5612b4fd2ff24a229df043edc75077143d7bb5f434e648751a69391a3bf69" }
+uv = { path = ".mise/locks/ansible/14.7.0~0672620e", digest = "sha256:4653e1c82e43ca867b2663d2c0713bb5fa2cd49a66ab24a93692efa16c0c2f35" }
 
 [tools.ansible.options]
 expose = '["ansible-core"]'
 
 [[tools."cargo:https://codeberg.org/Sutaai/Ragers"]]
-version = "branch:main"
+version = "rev:43f22173641dfa18548722b19078b514c9bc34cb"
 backend = "cargo:https://codeberg.org/Sutaai/Ragers"
-specifiers = ["branch:main"]
+specifiers = ["rev:43f22173641dfa18548722b19078b514c9bc34cb"]
 
 [tools."cargo:https://codeberg.org/Sutaai/Ragers".options]
 bin = "ragers"

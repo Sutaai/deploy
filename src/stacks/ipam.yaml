@@ -9,14 +9,30 @@
 # from-machine indicate that I manually looked up the value of the network directly on the host.
 # It's not defined in the compose files.
 ipam:
-  172.16.0.0/24: paperless-ngx
+  172.16.0.0/24:
+    name: paperless-ngx
+    committed: true
+
+  172.16.1.0/24:
+    name: eleutheria
+    committed: false
+
+  # In migration
+
+  172.16.2.0/24:
+    name: access-mariadb
+    committed: false
+
+  # To migrate over
 
   172.25.0.0/16:
     name: access-mariadb
+    committed: false
     from-machine: true
 
   192.168.32.0/20:
     name: access-psql
+    committed: false
     from-machine: true
 # End attributed IPs
 

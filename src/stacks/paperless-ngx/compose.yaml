@@ -16,14 +16,13 @@ services:
       paperless-ngx:
       access-psql:
     ports:
-      - "127.0.0.1:8010:8000"
+      - 127.0.0.1:8010:8000
 
     volumes:
       - /var/lib/paperless-ngx/data:/usr/src/paperless/data
       - /mnt/boxy/services/paperless/media:/usr/src/paperless/media
       - /mnt/boxy/services/paperless/consume:/usr/src/paperless/consume
 
-    env_file: .env
     environment:
       PAPERLESS_TIME_ZONE: Europe/Paris
       PAPERLESS_URL:
