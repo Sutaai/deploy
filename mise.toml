@@ -1,6 +1,6 @@
 [tools]
 ansible = "14.7.0"
-uv = "0.13.17"
+uv = "0.14.0"
 
 [tools."cargo:https://codeberg.org/Sutaai/Ragers"]
 version = "rev:43f22173641dfa18548722b19078b514c9bc34cb"
