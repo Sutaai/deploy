@@ -1,4 +1,4 @@
-- name: Create stack folder
+- name: Create stack folder / {{ deploy_stack }}
   ansible.builtin.file:
     path: "{{ deploy_deposit_location }}"
     state: directory
