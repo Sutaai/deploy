@@ -15,15 +15,19 @@ ipam:
 
   172.16.1.0/24:
     name: eleutheria
-    committed: false
+    committed: true
 
   # In migration
 
   172.16.2.0/24:
-    name: access-mariadb
+    name: pocketid
     committed: false
 
   # To migrate over
+
+  172.16.3.0/24:
+    name: access-mariadb
+    committed: false
 
   172.25.0.0/16:
     name: access-mariadb
@@ -34,14 +38,17 @@ ipam:
     name: access-psql
     committed: false
     from-machine: true
+
 # End attributed IPs
 
 ports:
   80: webserver (host)
   443: webserver (host)
   3306: mariadb
+  5547: pocketid
   6546: eleutheria
   6547: eleutheria-staging
   8010: paperless-ngx
   11446: navidrome
+
 # File incomplete
