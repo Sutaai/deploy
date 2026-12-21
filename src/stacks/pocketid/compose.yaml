@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/pocket-id/pocket-id:v2@sha256:189e03bb73bb86d7108fe81cbe2237c408cff2176b14cd7a39cc12a2ee8b2762
+    image: ghcr.io/pocket-id/pocket-id:v3@sha256:61e663242502fd0db1207219b3837ac08e6cfa3b82c5391b22852a5fd758aa75
     restart: unless-stopped
     ports:
       - 127.0.0.1:5547:1411
@@ -17,21 +17,21 @@ services:
 
     volumes:
       - "data:/app/data"
+      - "cache:/app/cache"
 
     environment:
-      PUID:
-      PGID:
+      APP_URL: https://id.sutaai.dev
+      ANALYTICS_DISABLED: true
 
       ENCRYPTION_KEY:
-
-      APP_URL: https://id.sutaai.dev
-      TRUST_PROXY: true
+      TRUST_PROXY: 172.16.2.0/24
 
       FILE_BACKEND: database
       DB_CONNECTION_STRING:
 
 volumes:
   data:
+  cache:
 
 networks:
   pocketid:
