@@ -9,22 +9,37 @@
   },
   "packageRules": [
     {
+      // Automerge all patches updates (But anything <1.0)
+      // Must have been updated 7 days ago
       "automerge": true,
       "matchCurrentVersion": "!/^0/",
       "matchUpdateTypes": [
         "patch",
-        "pin",
-        "pinDigest",
-        "digest"
       ],
       "minimumReleaseAge": "7 days"
     },
     {
+      // Instantly merge any of these match (never mind pinning!)
+      "automerge": true,
+      // "matchCurrentVersion": "!/^0/",
+      "matchUpdateTypes": [
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+    },
+    {
+      // Append changelog for BookStack releases
       "changelogUrl": "https://codeberg.org/bookstack/bookstack/releases",
       "matchPackageNames": [
         "lscr.io/linuxserver/bookstack"
       ],
       "sourceUrl": "https://github.com/BookStackApp/BookStack"
+    },
+    {
+      // Webserver releases are instantly proposed
+      "matchPackageNames": ["ghcr.io/sutaai/webserver"],
+      "minimumReleaseAge": null
     }
   ]
 }
