@@ -18,6 +18,18 @@ services:
     volumes:
       - "data:/app/data"
 
+    environment:
+      PUID:
+      PGID:
+
+      ENCRYPTION_KEY:
+
+      APP_URL: https://id.sutaai.dev
+      TRUST_PROXY: true
+
+      FILE_BACKEND: database
+      DB_CONNECTION_STRING:
+
 volumes:
   data:
 
