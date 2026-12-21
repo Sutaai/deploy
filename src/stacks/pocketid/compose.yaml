@@ -17,21 +17,21 @@ services:
 
     volumes:
       - "data:/app/data"
+      - "cache:/app/cache"
 
     environment:
-      PUID:
-      PGID:
+      APP_URL: https://id.sutaai.dev
+      ANALYTICS_DISABLED: true
 
       ENCRYPTION_KEY:
-
-      APP_URL: https://id.sutaai.dev
-      TRUST_PROXY: true
+      TRUST_PROXY: 172.16.2.0/24
 
       FILE_BACKEND: database
       DB_CONNECTION_STRING:
 
 volumes:
   data:
+  cache:
 
 networks:
   pocketid:

@@ -12,9 +12,9 @@ uv = { path = ".mise/locks/ansible/14.7.0~0672620e", digest = "sha256:4653e1c82e
 expose = '["ansible-core"]'
 
 [[tools."cargo:https://codeberg.org/Sutaai/Ragers"]]
-version = "rev:43f22173641dfa18548722b19078b514c9bc34cb"
+version = "rev:644091064204720936b9a00078f39d6d410c63b6"
 backend = "cargo:https://codeberg.org/Sutaai/Ragers"
-specifiers = ["rev:43f22173641dfa18548722b19078b514c9bc34cb"]
+specifiers = ["rev:644091064204720936b9a00078f39d6d410c63b6"]
 
 [tools."cargo:https://codeberg.org/Sutaai/Ragers".options]
 bin = "ragers"
