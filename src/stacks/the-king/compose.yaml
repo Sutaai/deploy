@@ -55,7 +55,7 @@ networks:
     internal: true
     ipam:
       config:
-        - ip_range: 172.16.4.0/24
+        - subnet: 172.16.4.0/24
   access-psql:
     external: true
 
