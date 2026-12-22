@@ -13,7 +13,7 @@ services:
       timeout: 5s
 
     networks:
-      eleutheria:
+      default:
       access-mariadb:
     ports:
       - 127.0.0.1:6546:80
@@ -67,7 +67,8 @@ services:
       MAIL_FROM_NAME: WikiQueer
 
 networks:
-  eleutheria:
+  default:
+    internal: true
     ipam:
       config:
         - subnet: 172.16.1.0/24

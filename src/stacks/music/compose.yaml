@@ -40,6 +40,13 @@ services:
       - $MUSIC_BASE_PATH/library:/music
       - $MUSIC_BASE_PATH/ingest:/downloads
 
+networks:
+  default:
+    internal: true
+    ipam:
+      config:
+        - ip_range: 172.16.5.0/24
+
 volumes:
   beets-config:
   navidrome-data:

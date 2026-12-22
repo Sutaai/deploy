@@ -3,4 +3,6 @@ apps:
   - music
   - paperless-ngx
   - pocketid
+  - syncthing
+  - the-king
   - webserver

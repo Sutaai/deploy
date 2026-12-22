@@ -1,0 +1,68 @@
+services:
+  bot:
+    container_name: the-king
+    image: sutaai/dockerized-red:main
+    restart: unless-stopped
+
+    networks:
+      default:
+      access-psql:
+
+    volumes:
+      - 'data:/data'
+
+    environment:
+      TOKEN:
+      PREFIX: t!
+      MENTIONABLE: true
+      ENABLE_DEV: true
+      TZ: Europe/Paris
+      TRUST_HOSTS: github.com
+      PIP_UPGRADE: true
+
+      STORAGE: postgres
+      PSQL_HOST: db
+      PSQL_DATABASE: ${POSTGRES_DB}
+      PSQL_USERNAME: ${POSTGRES_USER}
+      PSQL_PASSWORD: ${POSTGRES_PASSWORD}
+
+    secrets:
+      - ssh-key
+
+  db:
+    # Deprecated
+    image: postgres:17-alpine
+    restart: unless-stopped
+    shm_size: 128mb
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d ${POSTGRES_DB} -U ${POSTGRES_USER}"]
+      start_period: 20s
+      interval: 1m
+      retries: 3
+      timeout: 5s
+
+    volumes:
+      - 'db-data:/var/lib/postgresql/data'
+
+    environment:
+      POSTGRES_DB: ${OLDDB_POSTGRES_DB}
+      POSTGRES_USER: ${OLDDB_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${OLDDB_POSTGRES_PASSWORD}
+
+networks:
+  default:
+    internal: true
+    ipam:
+      config:
+        - ip_range: 172.16.4.0/24
+  access-psql:
+    external: true
+
+volumes:
+  data:
+  db-data:
+
+secrets:
+  ssh-key:
+    file: /home/anna/.ssh/id_ed25519

@@ -21,17 +21,21 @@ ipam:
     name: pocketid
     committed: true
 
-  # In migration
-
   172.16.3.0/24:
     name: syncthing
+    committed: true
+
+  # In migration
+
+  172.16.4.0/24:
+    name: the-king
+    committed: false
+
+  172.16.5.0/24:
+    name: music
     committed: false
 
   # To migrate over
-
-  172.25.1.0/24:
-    name: access-mariadb
-    committed: false
 
   172.25.0.0/16:
     name: access-mariadb

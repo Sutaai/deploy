@@ -34,7 +34,7 @@ volumes:
   cache:
 
 networks:
-  pocketid:
+  default:
     internal: true
     ipam:
       config:
