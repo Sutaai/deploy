@@ -21,10 +21,10 @@ services:
       PIP_UPGRADE: true
 
       STORAGE: postgres
-      PSQL_HOST: db
-      PSQL_DATABASE: ${POSTGRES_DB}
-      PSQL_USERNAME: ${POSTGRES_USER}
-      PSQL_PASSWORD: ${POSTGRES_PASSWORD}
+      PSQL_HOST: psql
+      PSQL_DATABASE:
+      PSQL_USERNAME:
+      PSQL_PASSWORD:
 
     secrets:
       - ssh-key
