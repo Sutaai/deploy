@@ -2,27 +2,8 @@ services:
   app:
     image: ghcr.io/sutaai/webserver:main@sha256:9860fade3e10840120a9c17290dc1f14a06ff7655281d73ec182df510ab368d7
     restart: unless-stopped
-    network_mode: host
-    #networks:
-    #  webserver:
     init: true
-    environment:
-      CF_API_TOKEN:
-      CROWDSEC_API_KEY:
-      CADDY_INGRESS_NETWORKS: webserver
-      CADDY_DOCKER_EVENT_THROTTLE_INTERVAL: 2000
 
-    ports:
-      - 80:80
-      - 443:443
-      - 443:443/udp
-    volumes:
-      - caddy_data:/data
-      - caddy_config:/config
-      - ./Caddyfile:/etc/caddy/Caddyfile
-      # This is not good security practice and this should be evicted, even R/O
-      # https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html#rule-1-do-not-expose-the-docker-daemon-socket-even-to-the-containers
-      - /var/run/docker.sock:/var/run/docker.sock:ro
     healthcheck:
       start_period: 20s
       interval: 1m
@@ -30,9 +11,31 @@ services:
       timeout: 5s
       test: wget --no-verbose --tries=1 --spider https://hunter.sutaai.dev || exit 1
 
+    network_mode: host
+    #networks:
+    #  webserver:
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      # This is not good security practice and this should be evicted, even R/O
+      # https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html#rule-1-do-not-expose-the-docker-daemon-socket-even-to-the-containers
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    environment:
+      CF_API_TOKEN:
+      CROWDSEC_API_KEY:
+      CADDY_INGRESS_NETWORKS: webserver
+      CADDY_DOCKER_EVENT_THROTTLE_INTERVAL: 2000
+
 networks:
   webserver:
-    external: true
+    external: true  # Had an issue when launching the container through repo. eh... I'll manually delete one day
 
 volumes:
   caddy_data:

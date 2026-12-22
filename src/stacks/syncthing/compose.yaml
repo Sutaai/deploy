@@ -1,0 +1,35 @@
+services:
+  app:
+    image: syncthing/syncthing:2.2.0
+    restart: unless-stopped
+    
+    healthcheck:
+      test: curl -fkLsS -m 2 127.0.0.1:8384/rest/noauth/health | grep -o --color=never OK || exit 1
+      start_period: 20s
+      interval: 1m
+      retries: 3
+      timeout: 5s
+
+    networks:
+      - syncthing
+    ports:
+      - 127.0.0.1:8384:8384 # Web UI
+      - 22000:22000/tcp # TCP file transfers
+      - 22000:22000/udp # QUIC file transfers
+
+    volumes:
+      - files:/var/syncthing
+
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Paris
+
+networks:
+  syncthing:
+    ipam:
+      config:
+        - subnet: 172.16.3.0/24
+
+volumes:
+  files:
