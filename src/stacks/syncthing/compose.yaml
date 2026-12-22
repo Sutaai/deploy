@@ -11,7 +11,7 @@ services:
       timeout: 5s
 
     networks:
-      - syncthing
+      default:
     ports:
       - 127.0.0.1:8384:8384 # Web UI
       - 22000:22000/tcp # TCP file transfers
