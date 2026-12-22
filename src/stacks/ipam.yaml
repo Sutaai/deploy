@@ -17,15 +17,19 @@ ipam:
     name: eleutheria
     committed: true
 
-  # In migration
-
   172.16.2.0/24:
     name: pocketid
+    committed: true
+
+  # In migration
+
+  172.16.3.0/24:
+    name: syncthing
     committed: false
 
   # To migrate over
 
-  172.16.3.0/24:
+  172.25.1.0/24:
     name: access-mariadb
     committed: false
 
@@ -38,6 +42,9 @@ ipam:
     name: access-psql
     committed: false
     from-machine: true
+    manually-created: true
+    # If manually created, could be interesting to have it directly in the repo as IaC.
+    # And IPAM... toooooooooo...
 
 # End attributed IPs
 
@@ -49,6 +56,8 @@ ports:
   6546: eleutheria
   6547: eleutheria-staging
   8010: paperless-ngx
+  8384: syncthing (Web UI)
   11446: navidrome
+  22000: syncthing (Transfers)
 
 # File incomplete
