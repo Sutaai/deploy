@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/fccview/jotty:latest@sha256:abd142f8e2036a7bc40d2ee94abea6ab185af078d327af349019c518e0bd1df0
+    image: ghcr.io/fccview/jotty:latest@sha256:120aa34a66ae5a496c9a56810737199a9df394b268ea657a9945537b8a93936a
     restart: unless-stopped
     user: 1000:1000
 
