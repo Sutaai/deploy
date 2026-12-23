@@ -10,9 +10,20 @@
   ansible.posix.synchronize:
     src: "{{ root }}/src/stacks/{{ deploy_stack }}/"
     dest: "{{ deploy_deposit_location }}"
-    dirs: true
-    perms: false
+
+    # Archive must be disabled for checksum to work
+    archive: false
+    checksum: true
+
+    # Hopefully this ain't too bad
     delete: true
+    group: false
+    links: true
+    owner: false
+    perms: false
+    recursive: true
+    times: true
+
     rsync_opts:
       - "--chmod=D7000,F400"
       - "--chown={{ deploy_uid }}:{{ deploy_gid }}"
