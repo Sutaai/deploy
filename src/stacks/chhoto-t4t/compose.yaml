@@ -34,6 +34,7 @@ services:
 
       CHHOTO_OIDC_ISSUER_URL: https://id.sutaai.dev
       CHHOTO_OIDC_CLIENT_ID:
+      CHHOTO_OIDC_CLIENT_SECRET:
 
       CHHOTO_PASSWORD:
 
