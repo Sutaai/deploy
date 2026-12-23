@@ -2,8 +2,6 @@ services:
   app:
     image: ghcr.io/pocket-id/pocket-id:v3@sha256:61e663242502fd0db1207219b3837ac08e6cfa3b82c5391b22852a5fd758aa75
     restart: unless-stopped
-    ports:
-      - 127.0.0.1:5547:1411
 
     healthcheck:
       test: [ "CMD", "/app/pocket-id", "healthcheck" ]
@@ -15,6 +13,8 @@ services:
     networks:
       default:
       access-psql:
+    ports:
+      - 127.0.0.1:5547:1411
 
     volumes:
       - "data:/app/data"
