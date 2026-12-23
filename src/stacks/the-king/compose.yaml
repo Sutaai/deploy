@@ -1,7 +1,7 @@
 services:
   bot:
     container_name: the-king
-    image: sutaai/dockerized-red:v0.1.1@sha256:92b2f31a384da389a6603d54ecca5d4999212fb39c0576c02366450ca2c56555
+    image: sutaai/dockerized-red:v0.1.1@sha256:416ed95da7296085448ff4a73c8e72ba5991be04b51dd6d503e400b4ec0171cd
     restart: unless-stopped
 
     networks:
