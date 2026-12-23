@@ -15,14 +15,8 @@
     archive: false
     checksum: true
 
-    # Hopefully this ain't too bad
     delete: true
-    group: false
-    links: true
-    owner: false
-    perms: false
     recursive: true
-    times: true
 
     rsync_opts:
       - "--chmod=D7000,F400"
