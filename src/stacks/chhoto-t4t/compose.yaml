@@ -1,0 +1,46 @@
+services:
+  app:
+    container_name: chhoto-url
+    image: sintan1729/chhoto-url:7.11.16-alpine@sha256:a66081ad0e645f805989ba778fe83adcd6ea4e9c63097127291b47d2ad7cd9cf
+    restart: unless-stopped
+    tty: true
+    # read_only: true
+    # also interested in dropping all caps
+
+    ports:
+      - 127.0.0.1:16887:4567
+
+    healthcheck:
+      test: wget -qO- http://127.0.0.1:1729/healthz || exit 1
+      start_period: 10s
+      interval: 1m
+      retries: 3
+      timeout: 5s
+
+    environment:
+      CHHOTO_SITE_URL: https://t4t.one
+      CHHOTO_CUSTOM_SITE_TITLE: Chhoto - t4t.one
+
+      CHHOTO_EXIT_ON_NO_AUTH: true
+
+      CHHOTO_DB_URL: /db/urls.sqlite
+      CHHOTO_SQLITE_USE_WAL_MODE: true
+      CHHOTO_SQLITE_ENSURE_ACID: true
+
+      CHHOTO_REDIRECT_METHOD: PERMANENT
+      CHHOTO_SLUG_STYLE: UID
+      CHHOTO_SLUG_LENGTH: 6
+      CHHOTO_TRY_LONGER_SLUG: true
+
+      CHHOTO_OIDC_ISSUER_URL: https://id.sutaai.dev
+      CHHOTO_OIDC_CLIENT_ID:
+
+      CHHOTO_PASSWORD:
+
+      TZ: Europe/Paris
+
+    volumes:
+      - db:/db
+
+volumes:
+  db:
