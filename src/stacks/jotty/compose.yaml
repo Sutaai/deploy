@@ -1,3 +1,5 @@
+name: rwmarkable
+
 services:
   app:
     image: ghcr.io/fccview/jotty:latest@sha256:abd142f8e2036a7bc40d2ee94abea6ab185af078d327af349019c518e0bd1df0

@@ -73,6 +73,7 @@ ports:
   6547: eleutheria-staging
   8010: paperless-ngx
   8384: syncthing (Web UI)
+  8722: jotty
   11446: navidrome
   11511: papra
   16887: chhoto-t4t
