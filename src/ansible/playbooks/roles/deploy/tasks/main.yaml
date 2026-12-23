@@ -7,12 +7,16 @@
     mode: '0700'
 
 - name: Copy stack
-  ansible.builtin.copy:
+  ansible.posix.synchronize:
     src: "{{ root }}/src/stacks/{{ deploy_stack }}/"
     dest: "{{ deploy_deposit_location }}"
-    owner: "{{ deploy_owner }}"
-    group: "{{ deploy_owner }}"
-    mode: '0600'
+    dirs: true
+    perms: false
+    delete: true
+    rsync_opts:
+      - "--chmod=D7000,F400"
+      - "--chown={{ deploy_owner }},{{ deploy_owner }}"
+
   register: deploy_copy_result
   # notify:  # See handlers/main.yaml
   #   - "Deploy : Pull images"
