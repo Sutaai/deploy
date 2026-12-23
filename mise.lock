@@ -6,6 +6,7 @@ lockfile_version = 5
 version = "15.1.0"
 backend = "pypi:ansible"
 specifiers = ["15.1.0"]
+uv = { path = ".mise/locks/ansible/15.1.0~0672620e", digest = "sha256:15232ba337273aa2b9f0c455341f8794f58288aaf6178422121860fb2839d13c" }
 
 [tools.ansible.options]
 expose = '["ansible-core"]'
