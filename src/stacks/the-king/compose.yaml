@@ -31,7 +31,6 @@ services:
 
 networks:
   default:
-    internal: true
     ipam:
       config:
         - subnet: 172.16.4.0/24

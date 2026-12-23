@@ -7,6 +7,8 @@ services:
     # read_only: true
     # also interested in dropping all caps
 
+    networks:
+      default:
     ports:
       - 127.0.0.1:16887:4567
 
@@ -16,6 +18,9 @@ services:
       interval: 1m
       retries: 3
       timeout: 5s
+
+    volumes:
+      - db:/db
 
     environment:
       CHHOTO_SITE_URL: https://t4t.one
@@ -40,8 +45,11 @@ services:
 
       TZ: Europe/Paris
 
-    volumes:
-      - db:/db
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.16.7.0/24
 
 volumes:
   db:

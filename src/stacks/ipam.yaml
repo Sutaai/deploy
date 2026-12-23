@@ -39,6 +39,10 @@ ipam:
     name: papra
     committed: false
 
+  172.16.7.0/24:
+    name: chhoto-t4t
+    committed: false
+
   # To migrate over
 
   172.25.0.0/16:
@@ -67,6 +71,7 @@ ports:
   8384: syncthing (Web UI)
   11446: navidrome
   11511: papra
+  16887: chhoto-t4t
   22000: syncthing (Transfers)
 
 # File incomplete
