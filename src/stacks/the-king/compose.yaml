@@ -1,7 +1,7 @@
 services:
   bot:
     container_name: the-king
-    image: sutaai/dockerized-red:v0.1.1@sha256:416ed95da7296085448ff4a73c8e72ba5991be04b51dd6d503e400b4ec0171cd
+    image: sutaai/dockerized-red:v0.1.1@sha256:92b2f31a384da389a6603d54ecca5d4999212fb39c0576c02366450ca2c56555
     restart: unless-stopped
 
     networks:
@@ -29,27 +29,6 @@ services:
     secrets:
       - ssh-key
 
-  db:
-    # Deprecated
-    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
-    restart: unless-stopped
-    shm_size: 128mb
-
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -d ${OLDDB_POSTGRES_DB} -U ${OLDDB_POSTGRES_USER}"]
-      start_period: 20s
-      interval: 1m
-      retries: 3
-      timeout: 5s
-
-    volumes:
-      - 'db-data:/var/lib/postgresql/data'
-
-    environment:
-      POSTGRES_DB: ${OLDDB_POSTGRES_DB}
-      POSTGRES_USER: ${OLDDB_POSTGRES_USER}
-      POSTGRES_PASSWORD: ${OLDDB_POSTGRES_PASSWORD}
-
 networks:
   default:
     internal: true
@@ -61,7 +40,6 @@ networks:
 
 volumes:
   data:
-  db-data:
 
 secrets:
   ssh-key:
