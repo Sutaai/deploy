@@ -21,7 +21,12 @@ argument_specs:
           "~/stacks/{deploy_stack}" where "{deploy_stack}" is replaced by the corresponding
           variable.
 
-      deploy_owner:
-        type: str
+      deploy_uid:
+        type: int
         required: true
-        description: User to set when creating directories/files.
+        description: User ID to set when copying directories/files.
+
+      deploy_gid:
+        type: int
+        required: true
+        description: Group ID to set when copying directories/files.

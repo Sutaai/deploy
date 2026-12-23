@@ -36,4 +36,5 @@
         name: deploy
       vars:
         deploy_stack: "{{ item }}"
-        deploy_owner: deploy
+        deploy_uid: 1001
+        deploy_gid: 1001
