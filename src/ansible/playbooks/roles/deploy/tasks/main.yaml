@@ -15,7 +15,7 @@
     delete: true
     rsync_opts:
       - "--chmod=D7000,F400"
-      - "--chown={{ deploy_uid }},{{ deploy_gid }}"
+      - "--chown={{ deploy_uid }}:{{ deploy_gid }}"
 
   register: deploy_copy_result
   # notify:  # See handlers/main.yaml
