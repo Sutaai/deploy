@@ -25,14 +25,18 @@ ipam:
     name: syncthing
     committed: true
 
-  # In migration
-
   172.16.4.0/24:
     name: the-king
-    committed: false
+    committed: true
 
   172.16.5.0/24:
     name: music
+    committed: true
+
+  # In migration
+
+  172.16.6.0/24:
+    name: papra
     committed: false
 
   # To migrate over
@@ -62,6 +66,7 @@ ports:
   8010: paperless-ngx
   8384: syncthing (Web UI)
   11446: navidrome
+  11511: papra
   22000: syncthing (Transfers)
 
 # File incomplete

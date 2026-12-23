@@ -1,0 +1,39 @@
+services:
+  papra:
+    image: ghcr.io/papra-hq/papra:latest@sha256:91bbbbfce686ef77b7b1c45dab622f46f722d8af2f855624b4046ea191f3bca8
+    restart: unless-stopped
+    user: 1000:1000
+
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:1221" ]
+      start_period: 20s
+      interval: 1m
+      retries: 3
+      timeout: 5s
+
+    networks:
+      default:
+    ports:
+      - 127.0.0.1:11511:1221
+
+    volumes:
+      - papra-data:/app/app-data
+
+    environment:
+      APP_BASE_URL: https://docs.hunter.sutaai.dev
+
+      AUTH_SECRET:
+      AUTH_IS_REGISTRATION_ENABLED: false
+      AUTH_PROVIDERS_CUSTOMS:
+
+      DOCUMENT_STORAGE_MAX_UPLOAD_SIZE: 200000000
+
+networks:
+  default:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.16.6.0/24
+
+volumes:
+  papra-data:

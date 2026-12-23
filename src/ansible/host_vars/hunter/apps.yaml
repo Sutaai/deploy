@@ -3,6 +3,7 @@ apps:
   - eleutheria
   - music
   - paperless-ngx
+  - papra
   - pocketid
   - syncthing
   - the-king
