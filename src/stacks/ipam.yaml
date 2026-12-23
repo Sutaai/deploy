@@ -33,14 +33,18 @@ ipam:
     name: music
     committed: true
 
-  # In migration
-
   172.16.6.0/24:
     name: papra
-    committed: false
+    committed: true
 
   172.16.7.0/24:
     name: chhoto-t4t
+    committed: true
+
+  # In migration
+
+  172.16.8.0/24:
+    name: jotty
     committed: false
 
   # To migrate over

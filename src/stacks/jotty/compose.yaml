@@ -1,0 +1,45 @@
+services:
+  app:
+    image: ghcr.io/fccview/jotty:latest@sha256:abd142f8e2036a7bc40d2ee94abea6ab185af078d327af349019c518e0bd1df0
+    restart: unless-stopped
+    user: 1000:1000
+
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://127.0.0.1:3000" ]
+      start_period: 20s
+      interval: 1m
+      retries: 3
+      timeout: 5s
+
+    networks:
+      default:
+    ports:
+      - 127.0.0.1:8722:3000
+
+    volumes:
+      - data:/app/data:rw
+      - config:/app/config:ro
+
+    environment:
+      NODE_ENV: production
+      APP_URL: https://tasks.hunter.sutaai.dev
+
+      AUTH_MODE: oidc
+      OIDC_ISSUER: https://id.sutaai.dev
+      OIDC_CLIENT_ID: jotty
+      OIDC_CLIENT_SECRET:
+      OIDC_ADMIN_GROUPS: anna
+      OIDC_GROUPS_SCOPE: groups # Scope to request for groups
+      OIDC_LOGOUT_URL: https://id.sutaai.dev/api/oidc/end-session # Custom logout URL for global logout
+      # Allow both SSO and local login
+      SSO_FALLBACK_LOCAL: yes
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.16.8.0/24
+
+volumes:
+  data:
+  config:
