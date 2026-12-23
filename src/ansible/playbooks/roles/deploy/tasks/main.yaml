@@ -2,8 +2,8 @@
   ansible.builtin.file:
     path: "{{ deploy_deposit_location }}"
     state: directory
-    owner: "{{ deploy_owner }}"
-    group: "{{ deploy_owner }}"
+    owner: "{{ deploy_uid }}"
+    group: "{{ deploy_gid }}"
     mode: '0700'
 
 - name: Copy stack
