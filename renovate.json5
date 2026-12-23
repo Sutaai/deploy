@@ -24,8 +24,7 @@
       // "matchCurrentVersion": "!/^0/",
       "matchUpdateTypes": [
         "pin",
-        "pinDigest",
-        "digest"
+        "pinDigest"
       ],
     },
     {
