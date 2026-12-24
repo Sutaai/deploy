@@ -27,6 +27,12 @@ services:
       COLLECTIONS: crowdsecurity/caddy
       GID: "1000"
 
+      ENROLL_KEY:
+      ENROLL_INSTANCE_NAME: Hunter
+
+      # Bouncer keys
+      BOUNCER_KEY_CADDY:
+
 volumes:
   crowdsec-db:
   crowdsec-config:
