@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/sutaai/webserver:main@sha256:9ed4cda8c9a0d08fe72792d00efe6289a7631c5a3b0db50a813807221f613018
+    image: ghcr.io/sutaai/webserver:main@sha256:a67bf48d32437123d95b0d8acd69509f04c7366c91370cf2b7df314314e8a316
     restart: unless-stopped
     init: true
 
