@@ -31,7 +31,7 @@ services:
       APP_TIMEZONE: Europe/Paris
       APP_URL: https://wikiqueer.eu
       APP_KEY:
-      APP_PROXIES: 172.16.1.1
+      APP_PROXIES: 172.16.1.1,172.25.0.1  # Temporary fix until I make DB network internal
       SESSION_LIFETIME:
 
       # DB

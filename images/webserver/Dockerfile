@@ -9,6 +9,7 @@ RUN xcaddy build ${CADDY_VERSION} \
     --with github.com/caddyserver/transform-encoder@aa38ba9fac31e96fb304fb2736b560c2c98eacc1 \
   # Bouncer with Crowdsec (v0.15.2)
     --with github.com/hslatman/caddy-crowdsec-bouncer/http@e9d2bdeb4832a356f431db0f8cd5fdae94ec544b \
+    --with github.com/hslatman/caddy-crowdsec-bouncer/appsec@e9d2bdeb4832a356f431db0f8cd5fdae94ec544b \
     # A plugin to declare routes directly from Docker labels (v2.13.1)
     --with github.com/lucaslorentz/caddy-docker-proxy/v2@2434d713b4906d12f3379ecb8a584e0ef97e6039 \
     # Layer 4 support (v0.13.0)
