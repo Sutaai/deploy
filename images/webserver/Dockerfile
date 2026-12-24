@@ -21,4 +21,12 @@ RUN xcaddy build ${CADDY_VERSION} \
 
 FROM caddy:${CADDY_VERSION}-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
+# OpenContainer labels
+# https://specs.opencontainers.org/image-spec/annotations/
+LABEL org.opencontainers.image.authors="Sutaai"
+LABEL org.opencontainers.image.url="https://github.com/Sutaai/deploy"
+LABEL org.opencontainers.image.source="https://github.com/Sutaai/deploy"
+LABEL org.opencontainers.image.licenses="MIT"
+LABEL org.opencontainers.image.title="webserver"
+
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy
