@@ -1,15 +1,15 @@
 services:
   app:
-    image: ghcr.io/sutaai/webserver:main@sha256:9860fade3e10840120a9c17290dc1f14a06ff7655281d73ec182df510ab368d7
+    image: ghcr.io/sutaai/webserver:main@sha256:9ed4cda8c9a0d08fe72792d00efe6289a7631c5a3b0db50a813807221f613018
     restart: unless-stopped
     init: true
 
     healthcheck:
+      test: wget --no-verbose --tries=1 --spider https://hunter.sutaai.dev || exit 1
       start_period: 20s
       interval: 1m
       retries: 3
       timeout: 5s
-      test: wget --no-verbose --tries=1 --spider https://hunter.sutaai.dev || exit 1
 
     network_mode: host
     #networks:
@@ -23,7 +23,10 @@ services:
       - caddy_data:/data
       - caddy_config:/config
       - ./Caddyfile:/etc/caddy/Caddyfile
-      # This is not good security practice and this should be evicted, even R/O
+
+      - /var/log/caddy:/var/log/caddy
+
+      # This is not good security practice and this should be evicted, even (and mostly) R/O
       # https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html#rule-1-do-not-expose-the-docker-daemon-socket-even-to-the-containers
       - /var/run/docker.sock:/var/run/docker.sock:ro
 

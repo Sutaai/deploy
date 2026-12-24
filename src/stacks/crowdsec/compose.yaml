@@ -1,0 +1,32 @@
+services:
+  crowdsec:
+    image: crowdsecurity/crowdsec
+    restart: always
+  
+    ports:
+      - 127.0.0.1:8080:8080
+  
+    healthcheck:
+      test: ["CMD", "cscli", "lapi", "status"]
+      start_period: 30s
+      interval: 30s
+      retries: 3
+      timeout: 5s
+  
+    volumes:
+      - crowdsec-db:/var/lib/crowdsec/data/
+      - crowdsec-config:/etc/crowdsec/
+  
+      # Config
+      - ./etc/acquis.d:/etc/crowdsec/acquis.d
+  
+      # Logs location
+      - /var/log/caddy:/var/log/caddy
+  
+    environment:
+      COLLECTIONS: crowdsecurity/caddy
+      GID: "1000"
+
+volumes:
+  crowdsec-db:
+  crowdsec-config:

@@ -31,7 +31,7 @@ services:
       APP_TIMEZONE: Europe/Paris
       APP_URL: https://wikiqueer.eu
       APP_KEY:
-      APP_PROXIES:
+      APP_PROXIES: 172.16.1.1
       SESSION_LIFETIME:
 
       # DB
@@ -71,6 +71,7 @@ networks:
     ipam:
       config:
         - subnet: 172.16.1.0/24
+          gateway: 172.16.1.1
 
   access-mariadb:
     external: true
