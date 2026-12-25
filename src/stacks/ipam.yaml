@@ -41,11 +41,15 @@ ipam:
     name: chhoto-t4t
     committed: true
 
-  # In migration
-
   172.16.8.0/24:
     name: jotty
-    committed: false
+    committed: true
+
+  172.16.9.0/24:
+    name: crowdsec
+    committed: true
+
+  # In migration
 
   # To migrate over
 

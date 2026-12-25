@@ -2,7 +2,9 @@ services:
   crowdsec:
     image: crowdsecurity/crowdsec@sha256:37c8e8120838a18e1e27e1cd175764018143121972f3934ae801129fcc3c3c42
     restart: always
-  
+
+    networks:
+      default:
     ports:
       - 127.0.0.1:8080:8080
   
@@ -32,6 +34,12 @@ services:
 
       # Bouncer keys
       BOUNCER_KEY_CADDY:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.16.9.0/24
 
 volumes:
   crowdsec-db:
