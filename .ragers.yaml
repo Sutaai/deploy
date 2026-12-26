@@ -12,8 +12,20 @@ recipients:
 policies:
   armor: true
 
+# A future integration for OpenTofu state/plan
+# integrations:
+#   opentofu:
+#     recipients:
+#       - sutaai
+
 files:
   - src: src/stacks/**/.env
+    recipients:
+      - group:all
+
+  # OpenTofu variables
+  - src: src/opentofu/hunter/terraform.tfvars
+    out: src/opentofu/hunter/terraform.tfvars.age
     recipients:
       - group:all
 

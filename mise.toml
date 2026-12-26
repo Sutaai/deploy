@@ -1,6 +1,7 @@
 [tools]
 ansible = "15.1.0"
 uv = "0.14.0"
+opentofu = "1.12.5"
 
 [tools."cargo:https://codeberg.org/Sutaai/Ragers"]
 version = "rev:644091064204720936b9a00078f39d6d410c63b6"

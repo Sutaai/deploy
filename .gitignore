@@ -4,5 +4,8 @@
 # Ragers
 .identity
 
+# OpenTofu/Terraform artifacts
+.terraform/
+
 # Various
 **/.env
