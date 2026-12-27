@@ -1,0 +1,23 @@
+services:
+  app:
+    image: ghcr.io/anomalyco/opencode:2.6.7@sha256:4904d08514cf5013bff093dbeafdd683bfb0ab32ac491aa68346b27516db2da0
+    restart: unless-stopped
+    command: serve --hostname 0.0.0.0 --port 4096
+
+    networks:
+      default:
+    ports:
+      - 127.0.0.1:7622:4096
+
+    volumes:
+      - opencode-config:/root/.config/opencode
+      - opencode-data:/root/.local/share/opencode
+
+    environment:
+      OPENCODE_PASSWORD:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.16.10.0/24

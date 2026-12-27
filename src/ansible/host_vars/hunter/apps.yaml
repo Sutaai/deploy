@@ -4,6 +4,7 @@ apps:
   - eleutheria
   - jotty
   - music
+  - opencode
   - paperless-ngx
   - papra
   - pocketid

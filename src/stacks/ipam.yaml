@@ -49,7 +49,9 @@ ipam:
     name: crowdsec
     committed: true
 
-  # In migration
+  172.16.10.0/24:
+    name: opencode
+    committed: false
 
   # To migrate over
 
@@ -75,6 +77,7 @@ ports:
   5547: pocketid
   6546: eleutheria
   6547: eleutheria-staging
+  7622: opencode
   8010: paperless-ngx
   8384: syncthing (Web UI)
   8722: jotty
