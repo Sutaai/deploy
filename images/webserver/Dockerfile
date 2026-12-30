@@ -5,9 +5,11 @@ FROM caddy:${CADDY_VERSION}-builder@sha256:409a9e515de42fb07fda78ac23b0c37f75d6a
 RUN xcaddy build ${CADDY_VERSION} \
     # DNS management with Caddy (v0.2.4)
     --with github.com/caddy-dns/cloudflare@a8737d095ad5a48ca031cea6ab704057dbc2d250 \
+    # DNS management with deSEC (v1.1.1)
+    --with github.com/caddy-dns/desec@07e5120fca96e9e964fa5e578dedf580d07cdd53 \
     # A dependency for the Crowdsec bouncer (Not tagged)
     --with github.com/caddyserver/transform-encoder@aa38ba9fac31e96fb304fb2736b560c2c98eacc1 \
-  # Bouncer with Crowdsec (v0.15.2)
+    # Bouncer with Crowdsec (v0.15.2)
     --with github.com/hslatman/caddy-crowdsec-bouncer/http@e9d2bdeb4832a356f431db0f8cd5fdae94ec544b \
     --with github.com/hslatman/caddy-crowdsec-bouncer/appsec@e9d2bdeb4832a356f431db0f8cd5fdae94ec544b \
     # A plugin to declare routes directly from Docker labels (v2.13.1)
