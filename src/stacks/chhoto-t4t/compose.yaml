@@ -1,7 +1,7 @@
 services:
   app:
     container_name: chhoto-url
-    image: sintan1729/chhoto-url:7.11.16-alpine@sha256:a66081ad0e645f805989ba778fe83adcd6ea4e9c63097127291b47d2ad7cd9cf
+    image: sintan1729/chhoto-url:7.12.2-alpine@sha256:9cec605b4c7707dbc622cdb9e3d436b8160a3b6607de0728593a9261b93ff623
     restart: unless-stopped
     tty: true
     # read_only: true
