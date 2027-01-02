@@ -49,6 +49,10 @@ ipam:
     name: crowdsec
     committed: true
 
+  172.16.10.0/24:
+    name: paperless-ngx_internal
+    committed: true
+
   # In migration
 
   # To migrate over
