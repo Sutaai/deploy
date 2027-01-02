@@ -53,22 +53,13 @@ ipam:
     name: paperless-ngx_internal
     committed: true
 
-  # In migration
+  # Databases
 
-  # To migrate over
-
-  172.25.0.0/16:
+  172.18.0.0/16:
     name: access-mariadb
-    committed: false
-    from-machine: true
 
-  192.168.32.0/20:
-    name: access-psql
-    committed: false
-    from-machine: true
-    manually-created: true
-    # If manually created, could be interesting to have it directly in the repo as IaC.
-    # And IPAM... toooooooooo...
+  172.19.0.0/16:
+    name: access-postgres
 
 # End attributed IPs
 

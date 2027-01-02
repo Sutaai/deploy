@@ -12,7 +12,7 @@ services:
 
     networks:
       default:
-      access-psql:
+      access-postgres:
     ports:
       - 127.0.0.1:5547:1411
 
@@ -40,5 +40,5 @@ networks:
       config:
         - subnet: 172.16.2.0/24
 
-  access-psql:
+  access-postgres:
     external: true

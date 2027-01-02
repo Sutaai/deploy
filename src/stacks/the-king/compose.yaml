@@ -6,7 +6,7 @@ services:
 
     networks:
       default:
-      access-psql:
+      access-postgres:
 
     volumes:
       - 'data:/data'
@@ -34,7 +34,7 @@ networks:
     ipam:
       config:
         - subnet: 172.16.4.0/24
-  access-psql:
+  access-postgres:
     external: true
 
 volumes:

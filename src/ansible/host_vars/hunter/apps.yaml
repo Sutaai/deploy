@@ -1,4 +1,8 @@
 apps:
+  # High priority
+  - postgres
+  - mariadb
+  # Apps
   - chhoto-t4t
   - crowdsec
   - eleutheria

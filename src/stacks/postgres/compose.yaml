@@ -1,0 +1,27 @@
+services:
+  psql:
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+
+    shm_size: 128mb
+
+    networks:
+      access-postgres:
+        ipv4_address: 172.19.0.5
+
+    volumes:
+      - data:/var/lib/postgresql
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD:
+
+networks:
+  access-postgres:
+    attachable: true
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.19.0.0/16
+
+volumes:
+  data:
