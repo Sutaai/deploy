@@ -30,3 +30,10 @@ argument_specs:
         type: int
         required: true
         description: Group ID to set when copying directories/files.
+
+      deploy_force:
+        type: bool
+        default: false
+        description: |
+          Force pulling images and recreating the Docker Compose project even when
+          the stack files did not change.

@@ -1,1 +1,2 @@
 deploy_deposit_location: "{{ ansible_facts['env'].HOME }}/stacks/{{ deploy_stack }}"
+deploy_force: false

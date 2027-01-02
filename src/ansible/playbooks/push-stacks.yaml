@@ -38,3 +38,5 @@
         deploy_stack: "{{ item }}"
         deploy_uid: 1001
         deploy_gid: 1001
+
+        deploy_force: "{{ lookup('env', 'DEPLOY_FORCE_STACK_RESTART', default='false') | bool }}"

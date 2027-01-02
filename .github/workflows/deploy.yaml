@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      force:
+        description: Force pull and recreate all stacks
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -52,6 +57,9 @@ jobs:
           ANSIBLE_CONFIG: ./src/ansible/ansible.cfg
           ANSIBLE_SSH_AGENT: auto
           ANSIBLE_PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+
+          DEPLOY_FORCE_STACK_RESTART: ${{ inputs.force }}
+
         run: mise exec -- ansible-playbook -i ./src/ansible/inventory.yaml ./src/ansible/playbooks/push-stacks.yaml
 
       - name: Deregister node

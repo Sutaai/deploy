@@ -28,7 +28,7 @@
   #   - "Deploy : Recreate project"
 
 - name: Update containers
-  when: deploy_copy_result.changed  # noqa: no-handler
+  when: deploy_copy_result.changed or deploy_force  # noqa: no-handler
   block:
     - name: "Pull images"
       community.docker.docker_compose_v2_pull:
