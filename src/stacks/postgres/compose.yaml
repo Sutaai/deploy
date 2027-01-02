@@ -17,6 +17,7 @@ services:
 
 networks:
   access-postgres:
+    name: access-postgres
     attachable: true
     internal: true
     ipam:

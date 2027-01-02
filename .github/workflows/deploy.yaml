@@ -63,4 +63,5 @@ jobs:
         run: mise exec -- ansible-playbook -i ./src/ansible/inventory.yaml ./src/ansible/playbooks/push-stacks.yaml
 
       - name: Deregister node
+        if: always()
         run: sudo netbird deregister

@@ -17,6 +17,7 @@ services:
 
 networks:
   access-mariadb:
+    name: access-mariadb
     attachable: true
     internal: true
     ipam:
